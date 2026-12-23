@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crossmoor Wholesale &amp; Supermarket</title>
+<meta name="description" content="Crossmoor Wholesale & Supermarket, Chatsworth. Browse products and order on WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7f4;color:#17231b}
+header{background:linear-gradient(120deg,#063d27,#0b8750);color:#fff;text-align:center;padding:32px 15px}
+h1{font-size:clamp(25px,5vw,40px);margin:0}.tag{margin:10px 0 20px;color:#e5f6e9}
+.btn{display:inline-block;background:#f4c542;color:#18251c;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:bold}
+.info{background:white;text-align:center;padding:15px;line-height:1.8}
+main{max-width:1100px;margin:auto;padding:18px}h2{margin:22px 0 10px}
+.tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}input,select{font-size:16px;padding:13px;border:1px solid #ccd6ce;border-radius:9px;background:white}input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e1e8e2;border-radius:13px;padding:16px}.emoji{font-size:32px}.cat{font-size:12px;color:#087b45;font-weight:bold;text-transform:uppercase;margin-top:6px}.name{font-size:18px;font-weight:bold;margin:7px 0}.price{font-size:18px;color:#087b45;font-weight:bold;margin:10px 0}.order{display:block;text-align:center;background:#128c50;color:white;padding:11px;border-radius:8px;text-decoration:none;font-weight:bold}
+.note{font-size:13px;color:#647168;line-height:1.5}footer{background:#10251b;color:#e9f3ec;text-align:center;padding:24px;margin-top:30px}footer a{color:#ffe17a}
+</style></head>
+<body>
+<header><h1>Crossmoor Wholesale &amp; Supermarket</h1><div class="tag">Your neighbourhood store in Crossmoor, Chatsworth</div></header>
+<div class="info">📍 218 High Terrace, Crossmoor, Chatsworth</div>
+<main><h2>Our Products &amp; Prices</h2><p class="note">Browse our products and prices below. Prices and availability may change.</p>
+<div class="tools"><input id="search" type="search" placeholder="Search products…"><select id="category"><option value="">All categories</option><option>Soft Drinks</option><option>Energy Drinks</option><option>Groceries</option><option>Milk & Dairy</option><option>Household & Pets</option></select></div>
+<div class="grid" id="products"></div></main>
+<footer><b>Crossmoor Wholesale &amp; Supermarket</b><p>218 High Terrace, Crossmoor, Chatsworth</p></footer>
+<script>
+const products=[
+["Coca-Cola 2L","Soft Drinks","6 × 2L — R142","🥤"],["Coca-Cola 1.5L","Soft Drinks","12 × 1.5L — R215","🥤"],
+["Dragon Energy 500ml","Energy Drinks","24 × 500ml — R178 | 6 × 500ml — R45","⚡"],["Reboost Original 500ml","Energy Drinks","24 × 500ml — R173 | 4 × 500ml — R29","⚡"],["Switch Energy 500ml","Energy Drinks","24 × 500ml — R175 | 6 × 500ml — R44","⚡"],["Score Original 500ml","Energy Drinks","24 × 500ml — R195 | 6 × 500ml — R50","⚡"],["Predator Original 500ml","Energy Drinks","24 × 500ml — R176 | 4 × 500ml — R30","⚡"],["Monster 500ml","Energy Drinks","24 × 500ml — R330 | 4 × 500ml — R55","⚡"],["Red Bull Original 473ml","Energy Drinks","12 × 473ml — R375","⚡"],["Red Bull Original 355ml","Energy Drinks","24 × 355ml — R560","⚡"],["Red Bull Original 250ml","Energy Drinks","24 × 250ml — R360 | 4 × 250ml — R62","⚡"],["Red Bull Flavours 250ml","Energy Drinks","24 × 250ml — R395 | 4 × 250ml — R68","⚡"],["Super C Orange 500ml","Energy Drinks","24 × 500ml — R175 | 4 × 500ml — R30","⚡"],["Energade 500ml","Energy Drinks","24 × 500ml — R242 | 6 × 500ml — R62","🥤"],["Powerade 500ml","Energy Drinks","6 × 500ml — R75","🥤"],["Kingsley Cola 3L","Soft Drinks","6 × 3L — R105","🥤"],["Cooee 2L","Soft Drinks","6 × 2L — R70","🥤"],["Cooee 300ml","Soft Drinks","12 × 300ml — R50","🥤"],
+["Nyala 10kg","Groceries","R85","🌾"],["Nyala 5kg","Groceries","R55","🌾"],["Sunfoil Oil 5L","Groceries","R180","🛢️"],["Sunfoil Oil 2L","Groceries","R78","🛢️"],["Econo Oil 5L","Groceries","R150","🛢️"],["Econo Oil 2L","Groceries","R66","🛢️"],["Maggi Noodles 68g","Groceries","5 × 68g — R38","🍜"],
+["Clover Milk 1L","Milk & Dairy","6 × 1L — R112","🥛"],["Creamline Milk 1L","Milk & Dairy","6 × 1L — R92","🥛"],["First Choice Milk 1L","Milk & Dairy","6 × 1L — R100","🥛"],["Ice Cube 4kg","Household & Pets","R25","🧊"],["Bobtail Dog Food 8kg","Household & Pets","R205","🐶"]];
+const root=document.getElementById('products'),search=document.getElementById('search'),category=document.getElementById('category');
+function render(){let q=search.value.toLowerCase(),c=category.value;root.innerHTML='';products.filter(p=>(!c||p[1]===c)&&p[0].toLowerCase().includes(q)).forEach(p=>{let a=document.createElement('article');a.className='card';a.innerHTML='<div class="emoji">'+p[3]+'</div><div class="cat">'+p[1]+'</div><div class="name">'+p[0]+'</div><div class="price">'+p[2]+'</div>';root.appendChild(a)});if(!root.children.length)root.textContent='No matching products found.'}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+</script></body></html>
